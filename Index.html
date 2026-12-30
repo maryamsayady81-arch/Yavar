@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تست شخصیت‌شناسی | شبیه کدام یار امام علی‌(ع) هستی؟</title>
+<style>
+  :root{
+    --green:#0b5d45; --green-dark:#073f30; --green-light:#e8f3ee;
+    --gold:#c8a24a; --gold-light:#f3e7c3; --cream:#fdf8ec; --white:#fff;
+    --text:#21332c; --muted:#6b7d75;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--text);line-height:1.9}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+  .frame{background:var(--white);border:2px solid var(--green);border-radius:22px;padding:10px;box-shadow:0 14px 36px rgba(7,63,48,.14)}
+  .inner{border:1.5px solid var(--gold);border-radius:16px;padding:28px 22px 34px;position:relative;overflow:hidden;background:linear-gradient(180deg,#fffdf7, #fff)}
+  .inner:before{content:"✦";position:absolute;top:8px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:20px}
+  .badge{display:inline-block;background:var(--green-light);color:var(--green-dark);border:1px solid #bcd8cb;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:bold}
+  h1{color:var(--green-dark);text-align:center;font-size:28px;margin:14px 0 8px;line-height:1.5}
+  h2{color:var(--green-dark);font-size:22px;margin:0 0 10px}
+  .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 22px;font-size:15px}
+  .divider{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;max-width:360px}
+  .chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .char{background:var(--green-light);border:1px solid #cfe2d8;border-radius:14px;padding:12px;text-align:center}
+  .char .icon{font-size:26px;display:block}
+  .char b{color:var(--green-dark);font-size:14px}
+  .char span{display:block;font-size:12px;color:var(--muted)}
+  .btn{display:block;margin:22px auto 0;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff;border:none;border-bottom:4px solid var(--gold);border-radius:999px;padding:13px 38px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;transition:.2s}
+  .btn:hover{transform:translateY(-2px);opacity:.95}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#a98532);border-bottom-color:var(--green-dark)}
+  .note{background:#fff8e6;border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;font-size:13.5px;color:#6d5a20;text-align:center}
+  .hidden{display:none!important}
+  .progress{height:12px;background:#e9eee9;border-radius:999px;overflow:hidden;margin:8px 0 6px;border:1px solid #d8dfd8}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s;border-radius:999px}
+  .qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .question-title{font-size:19px;color:var(--green-dark);font-weight:bold;margin:6px 0 18px;line-height:1.8}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{background:#fff;border:2px solid #dce6df;border-radius:16px;padding:16px;cursor:pointer;text-align:right;font-family:inherit;font-size:15px;line-height:1.8;transition:.18s;color:var(--text)}
+  .opt:hover{border-color:var(--gold);background:var(--cream);transform:translateY(-2px)}
+  .opt.selected{border-color:var(--green);background:var(--green-light);box-shadow:0 6px 16px rgba(11,93,69,.15)}
+  .opt .letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--gold-light);color:var(--green-dark);font-weight:bold;margin-left:8px;font-size:14px}
+  .result-hero{text-align:center;background:radial-gradient(circle at top,#eaf4ee, #fff 65%);border:1.5px solid var(--gold);border-radius:18px;padding:26px 18px;margin-bottom:20px}
+  .result-icon{font-size:58px;line-height:1}
+  .result-name{font-size:30px;color:var(--green-dark);margin:8px 0 2px;font-weight:bold}
+  .result-title{color:var(--gold);font-weight:bold;font-size:16px}
+  .result-desc{max-width:640px;margin:12px auto 0;color:#41534b;font-size:15.5px}
+  .traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .trait{background:var(--white);border:1px solid var(--green);color:var(--green-dark);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:bold}
+  .score-row{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:7px 0}
+  .score-row .name{width:118px;font-weight:bold;color:var(--green-dark)}
+  .score-row .bar{flex:1;height:10px;background:#edf1ed;border-radius:999px;overflow:hidden}
+  .score-row .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px}
+  .story{background:var(--green-dark);color:#eef6f1;border-radius:18px;padding:24px 22px;margin-top:22px;border:2px solid var(--gold)}
+  .story h3{color:var(--gold-light);margin:0 0 10px;font-size:20px}
+  .story p{font-size:15px;line-height:2;text-align:justify}
+  .source{background:rgba(255,255,255,.08);border-right:4px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:14px;line-height:1.9}
+  .source b{color:var(--gold-light)}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .actions .btn{margin:0}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+  @media(max-width:640px){
+    h1{font-size:23px}.chars{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}
+    .inner{padding:24px 16px 28px}.score-row .name{width:92px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="frame"><div class="inner">
+
+    <!-- صفحه شروع -->
+    <section id="startScreen" style="text-align:center">
+      <span class="badge">ویژهٔ نوجوانان ✦ تست شخصیت</span>
+      <h1>شبیه کدام یار<br>امام علی‌(ع) هستی؟</h1>
+      <p class="sub">با پاسخ‌دادن به ۱۸ سؤال ساده، بفهم کدام ویژگی در تو پررنگ‌تر است؛ جست‌وجوی حقیقت، شجاعت، وفاداری، عدالت، عبادت یا مهربانی قلبی. در پایان، داستان واقعی و مستند آن شخصیت را هم می‌خوانی.</p>
+      <div class="divider"></div>
+      <div class="chars">
+        <div class="char"><span class="icon">🔍</span><b>سلمان فارسی</b><span>جویندهٔ حقیقت</span></div>
+        <div class="char"><span class="icon">⚖️</span><b>ابوذر غفاری</b><span>ساده‌زیست و حق‌گو</span></div>
+        <div class="char"><span class="icon">🛡️</span><b>مالک اشتر</b><span>شجاع و عدالت‌خواه</span></div>
+        <div class="char"><span class="icon">🌙</span><b>کمیل بن زیاد</b><span>عابد و اهل معرفت</span></div>
+        <div class="char"><span class="icon">🌴</span><b>میثم تمّار</b><span>وفادار تا پای جان</span></div>
+        <div class="char"><span class="icon">💚</span><b>اویس قرنی</b><span>مهربان و خالص</span></div>
+      </div>
+      <button class="btn" onclick="startQuiz()">شروع تست ←</button>
+      <p class="note" style="margin-top:20px">این تست جنبهٔ سرگرمی و آشنایی با سیرهٔ یاران امام علی‌(ع) دارد؛ هیچ‌کس را نمی‌شود فقط با چند سؤال کامل شناخت.</p>
+    </section>
+
+    <!-- صفحه سؤال -->
+    <section id="quizScreen" class="hidden">
+      <div class="qmeta"><span id="qCount">سؤال ۱ از ۱۸</span><span>صادقانه جواب بده؛ جواب «درست» وجود ندارد.</span></div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="question-title" id="questionText"></div>
+      <div class="options" id="optionsBox"></div>
+      <button class="btn hidden" id="nextBtn" onclick="nextQuestion()">سؤال بعدی ←</button>
+    </section>
+
+    <!-- صفحه نتیجه -->
+    <section id="resultScreen" class="hidden">
+      <div style="text-align:center"><span class="badge">نتیجهٔ تست تو ✦</span></div>
+      <div class="result-hero" style="margin-top:14px">
+        <div class="result-icon" id="rIcon"></div>
+        <div class="result-name" id="rName"></div>
+        <div class="result-title" id="rTitle"></div>
+        <p class="result-desc" id="rDesc"></p>
+        <div class="traits" id="rTraits"></div>
+      </div>
+
+      <h2>نقشهٔ شخصیت تو</h2>
+      <div id="scoresBox"></div>
+
+      <div class="story">
+        <h3 id="storyTitle"></h3>
+        <p id="storyText"></p>
+        <div class="source" id="storySource"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="restartQuiz()">↺ تست دوباره</button>
+        <button class="btn btn-gold" onclick="window.print()">🖨️ چاپ نتیجه</button>
+      </div>
+    </section>
+
+  </div></div>
+  <footer>ساخته‌شده برای آشنایی نوجوانان با یاران امام علی‌(ع) ✦ بر اساس منابع معتبر حدیثی و تاریخی</footer>
+</div>
+
+<script>
+const characters = {
+  salman:{name:"سلمان فارسی",title:"🔍 جویندهٔ حقیقت",icon:"🔍",traits:["کنجکاو","پرسشگر","صبر در جست‌وجو","عاشق یادگیری"],desc:"تو آدمی هستی که سؤال‌های بزرگ می‌پرسی و تا جواب را پیدا نکنی، رها نمی‌کنی. مثل سلمان، مسیرت طولانی باشد هم از جست‌وجوی حقیقت دست نمی‌کشی و دنبال یادگیری از آدم‌های دانا می‌روی.",storyTitle:"📖 داستان سلمان فارسی؛ سفر طولانی برای یافتن حقیقت",story:"سلمان فارسی اهل ایران بود و در جوانی به‌دنبال دین حق، سفرهای طولانی‌ای کرد. او از سرزمینش بیرون آمد، نزد راهبان و دانشمندان رفت و سرانجام راهش به پیامبر اسلام‌(ص) در مدینه رسید و مسلمان شد. پس از هجرت، در جنگ خندق، سلمان پیشنهاد داد دور مدینه خندق بکنند تا شهر از حمله حفظ شود؛ پیشنهادی که نجات‌بخش مدینه شد. پیامبر‌(ص) دربارهٔ او فرمود: «سلمان از ما اهل‌بیت است»؛ یعنی به‌خاطر ایمان و جایگاهش، مثل خانوادهٔ پیامبر عزیز شد.",source:"<b>منبع مستند:</b> داستان سفر سلمان و پیشنهاد حفر خندق در منابع سیره و تاریخ اسلام مانند «سیرهٔ ابن‌هشام» و کتاب‌های حدیث و رجال آمده و جملهٔ «سلمان منّا اهل‌البیت» از احادیث مشهور پیامبر‌(ص) است."},
+  abuzar:{name:"ابوذر غفاری",title:"⚖️ ساده‌زیست و حق‌گو",icon:"⚖️",traits:["صادق","ساده‌زیست","دلسوز محرومان","بی‌باک در گفتن حق"],desc:"تو از تجمل و نمایش خوشت نمی‌آید و نمی‌توانی بگذاری حقیقت زیر سایهٔ پول و قدرت گم شود. مثل ابوذر، ساده زندگی می‌کنی و اگر ظلمی ببینی، با صدای بلند از مظلوم دفاع می‌کنی.",storyTitle:"📖 داستان ابوذر غفاری؛ صدای راست‌گویی و دفاع از محرومان",story:"ابوذر غفاری از نخستین کسانی بود که به اسلام ایمان آورد. پیامبر‌(ص) او را به راست‌گویی ستود و فرمود هرگز آسمان راست‌گوتر از ابوذر را سایه نیفکنده است. ابوذر در زمان حکومت‌های پس از پیامبر، در برابر ثروت‌اندوزی حاکمان و فراموش‌کردن فقرا می‌ایستاد و مردم را به عدالت دعوت می‌کرد. به همین دلیل او را از شام و مدینه به بیابان ربذه تبعید کردند، اما ابوذر تا پایان عمر از گفتن حق دست نکشید و ساده‌زیست باقی ماند.",source:"<b>منبع مستند:</b> ستایش پیامبر‌(ص) از راست‌گویی ابوذر در «سنن ترمذی» و «مسند احمد» نقل شده و ایستادگی او در برابر انحراف‌ها و تبعیدش به ربذه در منابع تاریخی مانند تاریخ طبری و شرح نهج‌البلاغه آمده است."},
+  malek:{name:"مالک اشتر نخعی",title:"🛡️ شجاع، عادل و مسئولیت‌پذیر",icon:"🛡️",traits:["رهبر","شجاع","عدالت‌خواه","مسئولیت‌پذیر"],desc:"تو وقتی کاری را قبول می‌کنی، تا آخرش می‌ایستی. مثل مالک اشتر، هم شجاعت میدانی داری و هم حواست به عدالت است؛ یعنی نمی‌خواهی فقط پیروز شوی، می‌خواهی حق مردم را هم نگه داری.",storyTitle:"📖 داستان مالک اشتر؛ فرمانده‌ای که برای عدالت شمشیر زد",story:"مالک اشتر از یاران وفادار و فرماندهان بزرگ امام علی‌(ع) بود. او در جنگ‌های جمل و صفین شجاعت زیادی نشان داد و از فرماندهان سپاه امام به‌شمار می‌رفت. امام علی‌(ع) او را برای حکومت مصر برگزید و مشهورترین نامهٔ نهج‌البلاغه، یعنی «عهدنامهٔ مالک اشتر» را برای او نوشت؛ نامه‌ای دربارهٔ عدالت با مردم، مهربانی با رعیت، مبارزه با فساد و دوری از خودپسندی. مالک پیش از رسیدن به مصر، به دست دشمن مسموم شد و به شهادت رسید.",source:"<b>منبع مستند:</b> عهدنامهٔ امام علی‌(ع) به مالک اشتر، نامهٔ ۵۳ نهج‌البلاغه است. نقش فرماندهی او در جنگ صفین و شهادتش در مسیر مصر در منابع تاریخی مانند تاریخ طبری و الکامل ابن‌اثیر آمده است."},
+  kumayl:{name:"کمیل بن زیاد",title:"🌙 عابد و اهل معرفت",icon:"🌙",traits:["معنوی","اهل دعا","فروتن","شاگرد‌پذیر"],desc:"تو دلت برای آرامش و معنویت می‌تپد و دوست داری از آدم‌های باتجربه یاد بگیری. مثل کمیل، نماز و دعا برایت فقط یک وظیفه نیست؛ راهی است برای نزدیک‌شدن به خدا و شناختن خودت.",storyTitle:"📖 داستان کمیل بن زیاد؛ شاگردی که دعای خضر را آموخت",story:"کمیل بن زیاد از یاران نزدیک امام علی‌(ع) بود و نزد ایشان شاگردی کرد. کمیل از امام خواست دعایی بیاموزد که خدا از آن خشنود شود و هرگز بر زبانش جاری نشود؛ امام علی‌(ع) دعای معروفی به او آموخت که امروز با نام «دعای کمیل» شناخته می‌شود و شب‌های جمعه خوانده می‌شود. کمیل در عبادت، تواضع و وفاداری مشهور بود و سرانجام در کوفه به دست حاکم اموی، حجاج بن یوسف، به شهادت رسید.",source:"<b>منبع مستند:</b> داستان آموزش دعای کمیل توسط امام علی‌(ع) در کتاب «اقبال الأعمال» سید بن طاووس و منابع دعا نقل شده است. جایگاه کمیل به‌عنوان یار امام علی‌(ع) و شهادتش در منابع رجالی و تاریخی آمده است."},
+  meysam:{name:"میثم تمّار",title:"🌴 وفادار تا پای جان",icon:"🌴",traits:["وفادار","شجاع","صبور","استوار در سختی"],desc:"تو وقتی به کسی یا هدفی دل می‌بندی، در سختی رهایش نمی‌کنی. مثل میثم تمّار، حتی وقتی فشار زیاد شود باز هم حقیقت را می‌گویی و پای حرف درست می‌ایستی.",storyTitle:"📖 داستان میثم تمّار؛ مردی که بر تنهٔ نخل به دار کشیده شد",story:"میثم تمّار غلامی ایرانی بود که امام علی‌(ع) او را آزاد کرد. او در کوفه خرما می‌فروخت و از یاران بسیار وفادار امام بود. امام علی‌(ع) به میثم خبر داده بود که به‌خاطر وفاداری‌اش او را بر تنهٔ درخت خرما به دار می‌کشند. سال‌ها بعد، عبیدالله بن زیاد او را دستگیر کرد و خواست از امام علی‌(ع) بیزاری بجوید، اما میثم نپذیرفت. او را بر تنهٔ نخل آویختند و میثم تا لحظهٔ شهادت، از حق و وفاداری به امام سخن گفت و نماز خواند.",source:"<b>منبع مستند:</b> پیش‌گویی امام علی‌(ع) دربارهٔ شهادت میثم بر تنهٔ نخل و چگونگی دستگیری او در منابع شیعی مانند «اختیار معرفة الرجال» (رجال کشّی) و کتاب‌های تاریخ و مقاتل نقل شده است."},
+  oweys:{name:"اویس قرنی",title:"💚 مهربان، خالص و فروتن",icon:"💚",traits:["مهربان","خالص","فروتن","دلسوز خانواده"],desc:"تو آدمی هستی که خوبی‌ات را لازم نیست به کسی نشان بدهی. مثل اویس قرنی، با قلبی پاک به خانواده و دوستانت محبت می‌کنی و باور داری ارزش آدم به نیت خالصش است، نه به دیده‌شدن.",storyTitle:"📖 داستان اویس قرنی؛ مؤمنی که پیامبر را ندید، اما قلبش با او بود",story:"اویس قرنی اهل یمن بود و با اینکه پیامبر اسلام‌(ص) را از نزدیک ندید، ایمان عمیقی داشت و به مادرش نیکی می‌کرد. پیامبر‌(ص) از ایمان اویس خبر داد و فرمود او از بهترینِ تابعین است. پیامبر به عمر بن خطاب و علی‌(ع) سفارش کرد اگر اویس را دیدند، از او بخواهند برایشان دعا و طلب آمرزش کند. اویس با فروتنی زندگی کرد و سرانجام در جنگ صفین، در رکاب امام علی‌(ع) به شهادت رسید.",source:"<b>منبع مستند:</b> روایت پیامبر‌(ص) دربارهٔ اویس قرنی و سفارش او به عمر و علی‌(ع) در صحیح مسلم، کتاب فضائل الصحابة، روایت ۲۵۴۳ آمده است. نیکی اویس به مادر و شهادتش در صفین در منابع تاریخی و رجالی ذکر شده است."}
+};
+
+const questions = [
+ {q:"وقتی یک سؤال مهم دربارهٔ زندگی و آینده ذهنت را درگیر می‌کند، اول چه کار می‌کنی؟",opts:[["دنبال کتاب و آدم دانا می‌گردم تا جواب را پیدا کنم","salman"],["از یک راهنمای قابل‌اعتماد می‌پرسم و کمک می‌گیرم","kumayl"],["فکر می‌کنم این سؤال چه ربطی به کمک به بقیه دارد","abuzar"],["تصمیم می‌گیرم و با برنامه جلو می‌روم","malek"]]},
+ {q:"در جمع دوستان، تو معمولاً کدام نقش را داری؟",opts:[["آن‌که وقتی حرف سیاسی یا اجتماعی می‌شود، از حق مظلوم دفاع می‌کند","abuzar"],["آن‌که جمع را مدیریت می‌کند و نمی‌گذارد کسی عقب بماند","malek"],["آن‌که سؤال‌های عمیق می‌پرسد و بحث را جدی می‌کند","salman"],["آن‌که آرام است، گوش می‌دهد و اهل دعا و آرامش است","kumayl"]]},
+ {q:"اگر ببینی کسی ضعیف‌تر از بقیه مورد بی‌عدالتی قرار گرفته، واکنش تو چیست؟",opts:[["کنارش می‌ایستم و سکوت نمی‌کنم","meysam"],["با شجاعت موضوع را پیگیری می‌کنم تا حقش پایمال نشود","malek"],["با مهربانی دلش را آرام می‌کنم و کمکش می‌کنم تنها نماند","oweys"],["راستش را همان لحظه بی‌پرده می‌گویم","abuzar"]]},
+ {q:"در یک کار گروهی، کدام جمله بیشتر شبیه توست؟",opts:[["«بگذار اول خوب تحقیق کنیم، بعد تصمیم بگیریم»","salman"],["«مسئولیت را قبول می‌کنم؛ شما وارده؟»","malek"],["«من پای رفیقم می‌ایستم، هر چه شود»","meysam"],["«مهم نیست دیده شویم؛ مهم کمک‌کردن است»","oweys"]]},
+ {q:"شب‌ها بیشتر دوست داری چه کار کنی؟",opts:[["با خدا خلوت کنم، دعا بخوانم و به زندگی‌ام فکر کنم","kumayl"],["به مادر و خانواده‌ام برسم و دلشان را شاد کنم","oweys"],["دربارهٔ یک موضوع تازه بخوانم و یاد بگیرم","salman"],["برنامه فردا را بچینم تا از وقتم درست استفاده کنم","malek"]]},
+ {q:"اگر بین راحتی و گفتن حقیقت مجبور به انتخاب شوی، چه می‌کنی؟",opts:[["حقیقت را می‌گویم، حتی اگر برایم سخت شود","abuzar"],["حقیقت را می‌گویم و پای پیامدهایش هم می‌ایستم","meysam"],["حقیقت را با دلیل و آرامش توضیح می‌دهم","salman"],["حقیقت را می‌گویم، ولی طوری که حق کسی ضایع نشود","malek"]]},
+ {q:"به نظر تو آدم بزرگ، کسی است که...",opts:[["زیاد دیده شود و اسمش سر زبان‌ها باشد","malek"],["قلبش پاک باشد، حتی اگر کسی او را نشناسد","oweys"],["همیشه دنبال شناختن حقیقت باشد","salman"],["دربارهٔ مردم عدالت داشته باشد","abuzar"]]},
+ {q:"وقتی سختی بزرگی پیش می‌آید، بیشتر به چه تکیه می‌کنی؟",opts:[["به صبر و وفاداری؛ رهایش نمی‌کنم","meysam"],["به یادگیری و پیدا کردن راه‌حل تازه","salman"],["به دعا و توکل و آرامش قلبی","kumayl"],["به اقدام سریع و شجاعانه","malek"]]},
+ {q:"دوست داری در آینده چه اثری از خودت بگذاری؟",opts:[["اینکه با عدالت، زندگی آدم‌ها بهتر شده باشد","malek"],["اینکه آدم‌ها از حرف‌هایم حقیقت را فهمیده باشند","abuzar"],["اینکه الگویی برای وفاداری و پایبندی باشم","meysam"],["اینکه خانواده و اطرافیانم از مهربانی‌ام آرامش بگیرند","oweys"]]},
+ {q:"در مقایسه با بقیه، کدام ویژگی در تو قوی‌تر است؟",opts:[["کنجکاوی و پرسشگری","salman"],["شجاعت و رهبری","malek"],["وفاداری و استقامت","meysam"],["خلوص نیت و مهربانی","oweys"]]},
+ {q:"اگر یک معلم دانا داشته باشی، از او بیشتر چه می‌خواهی؟",opts:[["معنای عمیق زندگی و راه نزدیک‌شدن به خدا را یادم بدهد","kumayl"],["راه شناخت حقیقت را قدم‌به‌قدم نشانم بدهد","salman"],["یادم بدهد چطور در برابر ظلم بایستم","abuzar"],["یادم بدهد چطور عادل و مسئول باشم","malek"]]},
+ {q:"وقتی کسی از تو کمک نمی‌خواهد ولی می‌بینی گرفتار است...",opts:[["بی‌صدا کمکش می‌کنم، بدون منت","oweys"],["می‌روم جلو و مسئولیت کمک را قبول می‌کنم","malek"],["از خدا برایش دعا می‌کنم و آرامش می‌خواهم","kumayl"],["او را تنها نمی‌گذارم تا وقتی مشکلش حل شود","meysam"]]},
+ {q:"نظرت دربارهٔ زندگی ساده چیست؟",opts:[["تجملات آدم را از حقیقت دور می‌کند","abuzar"],["سادگی یعنی قلب خالص و بی‌ریا باشی","oweys"],["سادگی به انسان تمرکز برای یادگیری می‌دهد","salman"],["سادگی خوب است، ولی مسئولیت را هم باید جدی گرفت","malek"]]},
+ {q:"اگر قرار بود یک جمله روی دیوار اتاقت باشد، کدام است؟",opts:[["«حقیقت را بگو، حتی اگر سخت باشد»","meysam"],["«دعا، راه آرامش قلب است»","kumayl"],["«عدالت، زیباترین پیروزی است»","abuzar"],["«تا حقیقت را پیدا نکنم، دست نمی‌کشم»","salman"]]},
+ {q:"در یک مشکل خانوادگی، تو معمولاً...",opts:[["میانجی می‌شوم تا حق هیچ‌کس ضایع نشود","malek"],["با مهربانی و صبوری دل‌ها را به هم نزدیک می‌کنم","oweys"],["سعی می‌کنم ریشهٔ مشکل را بفهمم و حرف بزنیم","salman"],["با دعا و آرامش فضا را آرام می‌کنم","kumayl"]]},
+ {q:"دوستانت تو را بیشتر با چه صفتی می‌شناسند؟",opts:[["«هرگز رفیقش را تنها نمی‌گذارد»","meysam"],["«هر حرفی را بی‌پرده و صادقانه می‌زند»","abuzar"],["«برای هر سؤالی جوابی پیدا می‌کند»","salman"],["«دلش پاک است و برای همه دعا می‌کند»","oweys"]]},
+ {q:"اگر یک سفر طولانی برای رسیدن به هدفت پیش بیاید...",opts:[["با صبر طی‌اش می‌کنم و وسط راه جا نمی‌زنم","salman"],["با برنامه و رهبری، تیم را تا مقصد می‌رسانم","malek"],["با توکل و دعا راه را ادامه می‌دهم","kumayl"],["با امید به دیدار، هر سختی را تحمل می‌کنم","oweys"]]},
+ {q:"آخریش! اگر قرار باشد به‌خاطر یک ارزش شناخته شوی، آن چیست؟",opts:[["شجاعت و عدالت","malek"],["وفاداری تا آخر راه","meysam"],["صداقت و ساده‌زیستی","abuzar"],["معرفت، دعا و نزدیکی به خدا","kumayl"]]}
+];
+
+let current=0, scores={};
+const letters=["الف","ب","ج","د"];
+
+function startQuiz(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  current=0; scores={salman:0,abuzar:0,malek:0,kumayl:0,meysam:0,oweys:0};
+  showQuestion();
+}
+function showQuestion(){
+  const q=questions[current];
+  document.getElementById('qCount').textContent=`سؤال ${current+1} از ${questions.length}`;
+  document.getElementById('progressBar').style.width=((current)/questions.length*100)+'%';
+  document.getElementById('questionText').textContent=q.q;
+  const box=document.getElementById('optionsBox'); box.innerHTML='';
+  const nextBtn=document.getElementById('nextBtn'); nextBtn.classList.add('hidden');
+  q.opts.forEach((opt,i)=>{
+    const b=document.createElement('button'); b.className='opt';
+    b.innerHTML=`<span class="letter">${letters[i]}</span>${opt[0]}`;
+    b.onclick=()=>{
+      document.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected'); scores[opt[1]]++;
+      nextBtn.textContent = current===questions.length-1 ? 'مشاهدهٔ نتیجه ✦' : 'سؤال بعدی ←';
+      nextBtn.classList.remove('hidden');
+      document.getElementById('progressBar').style.width=((current+1)/questions.length*100)+'%';
+    };
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextQuestion(){
+  if(current<questions.length-1){current++;showQuestion();}
+  else showResult();
+}
+function showResult(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  let winner=Object.keys(scores).reduce((a,b)=>scores[a]>=scores[b]?a:b);
+  const c=characters[winner];
+  document.getElementById('rIcon').textContent=c.icon;
+  document.getElementById('rName').textContent='شبیه '+c.name;
+  document.getElementById('rTitle').textContent=c.title;
+  document.getElementById('rDesc').textContent=c.desc;
+  document.getElementById('rTraits').innerHTML=c.traits.map(t=>`<span class="trait">${t}</span>`).join('');
+  document.getElementById('storyTitle').textContent=c.storyTitle;
+  document.getElementById('storyText').textContent=c.story;
+  document.getElementById('storySource').innerHTML=c.source;
+  const box=document.getElementById('scoresBox'); box.innerHTML='';
+  Object.entries(scores).sort((x,y)=>y[1]-x[1]).forEach(([k,v])=>{
+    const p=Math.round(v/questions.length*100);
+    box.innerHTML+=`<div class="score-row"><span class="name">${characters[k].icon} ${characters[k].name}</span><span class="bar"><span class="fill" style="display:block;width:${p}%"></span></span><span>${v} پاسخ</span></div>`;
+  });
+  document.getElementById('resultScreen').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restartQuiz(){
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  current=0; scores={salman:0,abuzar:0,malek:0,kumayl:0,meysam:0,oweys:0};
+  showQuestion();
+}
+</script>
+</body>
+</html>
